@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Wersja robocza: prosimy wyszukiwarki, żeby nie pokazywały strony. Usuń tę linię po zgodzie Moto Masters. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Moto Masters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: witryna sprzedawcy motocykli w barwach ich logo
+   IDEA ich okrągła naklejka: motocyklista na tle pomarańczowego zachodu słońca i gór
+   PICTURE pas zachodu słońca z górami i drogą, logo jako odznaka, obok mozaika ich zdjęć
+   COLOUR krem #f4e8d0, ciemny brąz #2a1b12, pomarańcz #e5782a, ciepły beż na kartach
+   TYPE Barlow Condensed 800 + Barlow
+   LAYOUT laptop: tytuł z odznaką po lewej, mozaika zdjęć po prawej; telefon: tytuł, mozaika, przyciski */
+:root{color-scheme:light dark;--bg:light-dark(#f4e8d0,#1b120c);--ink:light-dark(#2a1b12,#f4e8d0);--muted:light-dark(#6e5a49,#c9b59a);--card:light-dark(#fbf4e6,#26190f);--line:light-dark(#e3d2b3,#3a2a1e);--sun:#e5782a;--brown:#2a1b12;--cream:#f4e8d0}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,48px)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--brown);color:var(--cream);padding:8px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;letter-spacing:.03em;text-decoration:none;margin-right:auto}
+.logo img{width:42px;height:42px;border-radius:50%}
+nav a.l{text-decoration:none;font-weight:600;font-size:15px}
+nav a.l:hover{color:var(--sun)}
+nav .tel{background:var(--sun);color:var(--brown);padding:6px 14px;border-radius:20px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hero{position:relative;background:linear-gradient(180deg,#f6c46a 0%,#ee9440 38%,#d9662a 70%,#7a3a1c 100%);color:var(--brown);overflow:hidden;padding-bottom:clamp(60px,9vw,120px)}
+.hills{position:absolute;left:0;right:0;bottom:0;height:60%;width:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.badge{width:clamp(96px,11vw,140px);border-radius:50%;box-shadow:0 0 0 6px rgba(42,27,18,.85);margin-bottom:18px}
+.hero h1{font-size:clamp(36px,4.8vw,66px)}
+.hero p{font-size:18px;max-width:46ch;margin:14px 0 0;font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn.d{background:var(--brown);color:var(--cream)}
+.btn.o{border-color:var(--brown);color:var(--brown);background:transparent}
+.btn.s{background:var(--sun);color:var(--brown)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid #2f6fe4;outline-offset:2px}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;transform:rotate(-1.5deg)}
+.mosaic img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 70%;border:6px solid var(--cream);border-radius:6px;box-shadow:0 10px 24px rgba(42,27,18,.35)}
+.mosaic img:nth-child(1){grid-column:span 2}
+.serv{background:var(--brown);color:var(--cream)}
+.serv .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.serv div{border-top:4px solid var(--sun);padding-top:12px}
+.serv b{font-family:"Barlow Condensed",sans-serif;font-size:24px;display:block;line-height:1.1}
+.serv span{color:#d9c7a8;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 20px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.pic{position:relative;aspect-ratio:4/3;background:#2a1b12}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:center 65%}
+.tag{position:absolute;top:10px;left:10px;background:var(--brown);color:var(--cream);font-size:13px;font-weight:600;padding:2px 9px;border-radius:4px}
+.res{position:absolute;top:10px;right:10px;background:var(--sun);color:var(--brown);font-size:13px;font-weight:700;padding:2px 9px;border-radius:4px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:26px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{background:light-dark(#efe1c6,#33241a);border-radius:4px;padding:2px 8px;font-size:14px;font-weight:600;white-space:nowrap}
+.desc{margin:0;color:var(--muted);font-size:15px}
+.price{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;margin-top:auto}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--card);border-radius:10px}
+.find{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.find p{font-size:17px;max-width:60ch}
+.steps{display:grid;gap:12px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--brown);display:grid;place-items:center;font:800 22px "Barlow Condensed",sans-serif}
+.contact{background:var(--brown);color:var(--cream)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px)}
+.contact p{color:#d9c7a8}
+.contact ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;font-size:16px;color:#d9c7a8}
+.contact li b{color:var(--cream);display:block;font-size:24px;font-family:"Barlow Condensed",sans-serif}
+form{display:grid;gap:12px;background:#3a281b;padding:22px;border-radius:10px}
+label{font-size:14px;font-weight:600;display:grid;gap:5px}
+input,select,textarea{font:16px Barlow,sans-serif;padding:11px 12px;border-radius:6px;border:1.5px solid #5a4331;background:#211610;color:var(--cream);width:100%}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.msg{font-size:15px;padding:10px 12px;border-radius:6px;display:none}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media(max-width:900px){.hero .wrap,.find,.contact .wrap{grid-template-columns:minmax(0,1fr)}.serv .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic{max-width:560px}}
+@media(max-width:600px){nav a.l{display:none}.serv .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero p{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.mosaic{animation:in .9s cubic-bezier(.2,.7,.2,1) both}@keyframes in{from{opacity:0;transform:translateY(24px) rotate(-1.5deg)}to{opacity:1;transform:rotate(-1.5deg)}}}
+</style>
+</head>
+<body>
+
+<!-- NAWIGACJA -->
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/logo.jpg" alt="">MOTO MASTERS</a>
+    <a class="l" href="#oferta">Oferta</a>
+    <a class="l" href="#uslugi">Usługi</a>
+    <a class="l" href="#kontakt">Kontakt</a>
+    <a class="tel" href="tel:+48798914285">798 914 285</a>
+  </div>
+</nav>
+
+<!-- GÓRA STRONY: zachód słońca jak w logo + zdjęcia motocykli -->
+<header class="hero band" id="top">
+  <svg class="hills" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 260 L140 170 L240 230 L380 120 L520 230 L640 150 L780 240 L920 140 L1060 220 L1200 160 L1200 400 L0 400Z" fill="#a8502a" opacity=".55"/>
+    <path d="M0 310 L180 220 L330 290 L470 210 L640 300 L800 230 L960 300 L1100 240 L1200 280 L1200 400 L0 400Z" fill="#6b3218" opacity=".8"/>
+    <path d="M0 400 L0 350 Q600 300 1200 350 L1200 400Z" fill="#2a1b12"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <img class="badge" src="img/logo.jpg" alt="Logo Moto Masters">
+      <h1>Motocykle z pasją i profesjonalizmem</h1>
+      <p>Sprzedaż motocykli, import na zamówienie i bezpieczny transport. Szukasz konkretnego modelu? Daj nam znać.</p>
+      <div class="cta">
+        <a class="btn d" href="#oferta">Zobacz ofertę</a>
+        <a class="btn o" href="tel:+48798914285">Zadzwoń: 798 914 285</a>
+      </div>
+    </div>
+    <div class="mosaic">
+      <img src="img/bmw-r1200rt-b.jpg" alt="BMW R1200RT w kolorze czerwonym">
+      <img src="img/honda-cb750-seven-fifty.jpg" alt="Honda CB Seven Fifty">
+      <img src="img/honda-cbr1100xx.jpg" alt="Honda CBR1100XX Super Blackbird">
+    </div>
+  </div>
+</header>
+
+<!-- USŁUGI: z opisu profilu i postów -->
+<section class="band serv" id="uslugi">
+  <div class="wrap">
+    <div><b>Sprzedaż</b><span>Motocykle z naszej oferty.</span></div>
+    <div><b>Import na zamówienie</b><span>Znajdziemy i sprowadzimy motocykl z zagranicy.</span></div>
+    <div><b>Transport</b><span>Bezpieczny przewóz motocykla.</span></div>
+    <div><b>Przegląd</b><span>Transport i przegląd możliwe w cenie zakupu.</span></div>
+  </div>
+</section>
+
+<!-- OFERTA: karty generuje skrypt z listy BIKES -->
+<section class="band" id="oferta">
+  <div class="wrap">
+    <h2>Oferta</h2>
+    <div class="bar" role="group" aria-label="Filtr kategorii" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Wersja robocza na podstawie postów z Instagrama. Dostępność i ceny do potwierdzenia.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card)">
+  <div class="wrap find">
+    <div>
+      <h2>Szukasz konkretnego motocykla?</h2>
+      <p>Powiedz nam, jaki model Cię interesuje i w jakim budżecie. Pomożemy w zakupie i sprowadzeniu z zagranicy albo dobierzemy coś z naszej oferty.</p>
+      <a class="btn s" href="#kontakt">Napisz, czego szukasz</a>
+    </div>
+    <ol class="steps">
+      <li><span><b>Mówisz, czego szukasz</b><br>model, rocznik, budżet</span></li>
+      <li><span><b>Szukamy i sprawdzamy</b><br>w Polsce i za granicą</span></li>
+      <li><span><b>Przywozimy</b><br>bezpiecznym transportem</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- KONTAKT: formularz na razie niczego nie wysyła -->
+<section class="band contact" id="kontakt">
+  <div class="wrap">
+    <div>
+      <h2>Kontakt</h2>
+      <p>Najszybciej odpowiadamy telefonicznie i na Instagramie. Oględziny po wcześniejszym umówieniu.</p>
+      <ul>
+        <li><b><a href="tel:+48798914285">+48 798 914 285</a></b>telefon</li>
+        <li><b><a href="https://www.instagram.com/_motomasters_/">@_motomasters_</a></b>Instagram</li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label for="f-name">Imię<input id="f-name" autocomplete="given-name" required></label>
+        <label for="f-phone">Telefon<input id="f-phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label for="f-bike">Motocykl<select id="f-bike"><option value="">Szukam innego motocykla</option></select></label>
+      <label for="f-text">Wiadomość<textarea id="f-text" placeholder="Np. kiedy można obejrzeć?"></textarea></label>
+      <button class="btn s" type="submit">Wyślij zapytanie</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Moto Masters · Motocykle z pasją i profesjonalizmem</span>
+    <a href="https://www.instagram.com/_motomasters_/">Instagram</a>
+  </div>
+</footer>
+
+<script>
+{
+/* ==== TU ZMIENIASZ OFERTĘ ====
+   Jeden motocykl = jeden wiersz. foto: nazwa pliku w folderze img (bez .jpg).
+   kat: turystyczne, klasyk, naked, adventure. status: "" albo "Rezerwacja".
+   fakty: krótkie konkrety z ogłoszenia. cena: liczba albo null (wtedy „Cena: zapytaj”). */
+const BIKES = [
+  {model:"BMW R1200RT", foto:"bmw-r1200rt-b", kat:"turystyczne", status:"", cena:null,
+   fakty:["wersja K26 po liftingu","ważny przegląd TÜV"], opis:"Sprowadzony z Niemiec od właściciela, w pełni sprawny i gotowy do jazdy."},
+  {model:"BMW R1200RT", foto:"bmw-r1200rt-a", kat:"turystyczne", status:"", cena:null,
+   fakty:["wersja K26 po liftingu","po serwisie olejowym"], opis:"Nowe świece, filtr powietrza i akumulator. Sprowadzony z Niemiec od właściciela."},
+  {model:"Honda CBR1100XX Super Blackbird", foto:"honda-cbr1100xx", kat:"turystyczne", status:"", cena:null,
+   fakty:["2000","65 000 km","wtrysk"], opis:"Alarm, dokumentacja serwisowa i kufer centralny."},
+  {model:"BMW R1200GS Adventure", foto:"bmw-r1200gs-adventure", kat:"adventure", status:"Rezerwacja", cena:null,
+   fakty:["2012"], opis:"Motocykl obecnie zarezerwowany."},
+  {model:"Suzuki Bandit 1200 S ABS", foto:"suzuki-bandit-1200s", kat:"naked", status:"", cena:null,
+   fakty:["33 000 km","ABS"], opis:"Niezawodny naked z mocnym i elastycznym silnikiem."},
+  {model:"Honda CB750 Custom", foto:"honda-cb750-custom", kat:"klasyk", status:"", cena:null,
+   fakty:["klasyk"], opis:"Piękna i bardzo rzadko spotykana."},
+  {model:"Honda CB Seven Fifty", foto:"honda-cb750-seven-fifty", kat:"klasyk", status:"", cena:null,
+   fakty:["klasyk"], opis:"Legendarna i pięknie zachowana."},
+  {model:"Suzuki Inazuma GSX 750", foto:"suzuki-inazuma-750", kat:"klasyk", status:"", cena:null,
+   fakty:["2000"], opis:"Piękny klasyk, świetnie zachowany."}
+];
+const KATS = [["all","Wszystkie"],["turystyczne","Turystyczne"],["klasyk","Klasyki"],["naked","Naked"],["adventure","Adventure"]];
+const NAMES = {turystyczne:"Turystyczny",klasyk:"Klasyk",naked:"Naked",adventure:"Adventure"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+let kat = "all";
+const chips = document.getElementById("chips");
+chips.innerHTML = KATS.map(([k,n]) => `<button class="chip" data-k="${k}" aria-pressed="${k===kat}">${n}</button>`).join("");
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  kat = b.dataset.k;
+  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k===kat));
+  render();
+});
+
+const grid = document.getElementById("grid");
+function render(){
+  const list = BIKES.map((b,i) => ({...b,i})).filter(b => kat==="all" || b.kat===kat);
+  grid.innerHTML = list.length ? list.map(b => `
+    <article class="card">
+      <div class="pic"><img src="img/${esc(b.foto)}.jpg" alt="${esc(b.model)}" loading="lazy">
+        <span class="tag">${esc(NAMES[b.kat]||b.kat)}</span>${b.status?`<span class="res">${esc(b.status)}</span>`:""}</div>
+      <div class="body">
+        <h3>${esc(b.model)}</h3>
+        <div class="facts">${b.fakty.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
+        <p class="desc">${esc(b.opis)}</p>
+        <div class="price">${b.cena ? esc(b.cena.toLocaleString("pl-PL"))+" zł" : "Cena: zapytaj"}</div>
+        <a class="btn d ask" href="#kontakt" data-i="${b.i}">Zapytaj o ten motocykl</a>
+      </div>
+    </article>`).join("") : `<div class="empty">Brak motocykli w tej kategorii. Napisz, czego szukasz.</div>`;
+}
+render();
+
+const sel = document.getElementById("f-bike");
+sel.innerHTML += BIKES.map((b,i) => `<option value="${i}">${esc(b.model)}${b.status?" ("+esc(b.status)+")":""}</option>`).join("");
+grid.addEventListener("click", e => {
+  const a = e.target.closest(".ask"); if(a) sel.value = a.dataset.i;
+});
+
+const form = document.getElementById("form"), msg = document.getElementById("msg");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const ok = document.getElementById("f-name").value.trim() && document.getElementById("f-phone").value.trim();
+  msg.style.display = "block";
+  msg.style.background = ok ? "#1f3d26" : "#4a1a17";
+  msg.style.color = ok ? "#d6f5df" : "#ffd9d5";
+  msg.textContent = ok ? "To wersja pokazowa, więc formularz jeszcze niczego nie wysyła. Zadzwoń: 798 914 285 albo napisz na Instagramie." : "Podaj imię i numer telefonu.";
+});
+}
+</script>
+</body>
+</html>
